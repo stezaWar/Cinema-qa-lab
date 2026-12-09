@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <title>Кинотеатр «Алматы» - Покупка билетов</title>
+  <title>Кинотеатр «Алматы» Покупка билетов</title>
   <style>
     body { font-family: sans-serif; max-width: 480px; margin: 40px auto; line-height: 1.5; }
     label { display: block; margin-top: 12px; font-weight: bold; }
@@ -34,21 +34,33 @@
 
   <script>
     document.getElementById("buy-btn").addEventListener("click", () => {
-      const name = document.getElementById("viewer-name").value;
+      const name = document.getElementById("viewer-name").value.trim();
       const type = document.getElementById("ticket-type").value;
       const count = Number(document.getElementById("tickets-count").value);
       const receipt = document.getElementById("receipt");
 
-      // БАГ 1: нет проверки на пустое имя зрителя
-      // БАГ 2: принимается 0 или отрицательное количество билетов
-      // БАГ 3: для VIP-зала цена считается как 300 тг вместо 3000 тг
-      const pricePerTicket = type === "vip" ? 300 : 1500;
+      receipt.style.display = "block";
+
+      if (!name) {
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Введите имя зрителя.";
+        return;
+      }
+
+      if (!Number.isInteger(count) || count <= 0) {
+        receipt.style.background = "#fee2e2";
+        receipt.style.color = "#991b1b";
+        receipt.textContent = "Количество билетов должно быть больше нуля.";
+        return;
+      }
+
+      const pricePerTicket = type === "vip" ? 3000 : 1500;
       const total = pricePerTicket * count;
 
-      receipt.style.display = "block";
       receipt.style.background = "#dcfce7";
       receipt.style.color = "#166534";
-      receipt.textContent = Билеты оформлены на: ${name}. К оплате: ${total};
+      receipt.textContent = `Билеты оформлены на: ${name}. К оплате: ${total} тг.`;
     });
   </script>
 </body>
